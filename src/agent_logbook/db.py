@@ -14,7 +14,6 @@ import re
 import sqlite3
 import time
 from dataclasses import dataclass, field
-from typing import Optional
 
 VALID_TYPES = ("fact", "decision", "task", "question", "note")
 SALIENCE_DEFAULT = 1.0
@@ -72,12 +71,12 @@ CREATE TABLE IF NOT EXISTS metrics (
 class Memory:
     id: int
     type: str
-    entity: Optional[str]
+    entity: str | None
     content: str
     status: str
     salience: float
     created_at: int
-    superseded_by: Optional[int] = None
+    superseded_by: int | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -93,7 +92,7 @@ class Memory:
 
 @dataclass
 class RememberResult:
-    id: Optional[int]                       # None if blocked by conflict
+    id: int | None                           # None if blocked by conflict
     conflicts: list[Memory] = field(default_factory=list)
     written: bool = True
 
@@ -149,7 +148,7 @@ def remember(
     conn: sqlite3.Connection,
     type: str,
     content: str,
-    entity: Optional[str] = None,
+    entity: str | None = None,
     force: bool = False,
 ) -> RememberResult:
     """Write one memory. If a live memory exists for the same (type, entity),
@@ -216,7 +215,7 @@ def recall(
     conn: sqlite3.Connection,
     query: str,
     budget_tokens: int = 1500,
-    types: Optional[list[str]] = None,
+    types: list[str] | None = None,
 ) -> list[Memory]:
     """Hybrid ranked retrieval within a token budget.
 
@@ -279,7 +278,7 @@ def all_live(conn: sqlite3.Connection) -> list[Memory]:
     return [_row_to_memory(r) for r in rows]
 
 
-def list_open(conn: sqlite3.Connection, type: Optional[str] = None) -> list[Memory]:
+def list_open(conn: sqlite3.Connection, type: str | None = None) -> list[Memory]:
     """Open tasks and questions (or any one type), newest first."""
     if type:
         rows = conn.execute(

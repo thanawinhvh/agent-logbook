@@ -75,6 +75,18 @@ projects.
 Docs: [IMPLEMENTATION_GUIDE.md](IMPLEMENTATION_GUIDE.md) (architecture + setup)
 and [TESTING_GUIDE.md](TESTING_GUIDE.md) (test strategy).
 
+## AI-Powered Workflow Example
+
+The [`examples/ai_powered_workflow.py`](examples/ai_powered_workflow.py) script demonstrates chaining Claude API calls across a 3-step research pipeline while persisting decisions to agent-logbook:
+
+```bash
+pip install agent-logbook anthropic
+export ANTHROPIC_API_KEY=sk-...
+python examples/ai_powered_workflow.py
+```
+
+Each step's key finding is stored in the memory DB so subsequent steps (and future runs) can recall prior context.
+
 ## Development
 
 ```bash

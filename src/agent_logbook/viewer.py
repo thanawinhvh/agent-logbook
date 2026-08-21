@@ -74,8 +74,8 @@ def _bar_chart(labels: list[str], values: list[float], color: str, unit: str = "
     height = top_pad * 2 + max(n, 1) * (bar_h + gap)
     max_val = max(values) if values and max(values) > 0 else 1
     plot_w = width - left_pad - right_pad
-    parts = [f'<svg viewBox="0 0 {width} {height}" width="100%" height="{height}" role="img" '
-              f'aria-label="Bar chart comparing {html.escape(unit or "values")} across projects">']
+    parts = [(f'<svg viewBox="0 0 {width} {height}" width="100%" height="{height}" role="img" '
+               f'aria-label="Bar chart comparing {html.escape(unit or "values")} across projects">')]
     for i, (lab, val) in enumerate(zip(labels, values)):
         y = top_pad + i * (bar_h + gap)
         w = (val / max_val) * plot_w if max_val else 0
@@ -98,9 +98,9 @@ def render_html(projects: dict[str, dict]) -> str:
         summary_rows.append(f"<tr><th>{html.escape(label)}</th>{cells}</tr>")
     summary_header = "".join(f"<th>{html.escape(title)}</th>" for _, title in METRIC_LABELS)
 
-    savings_values = [(projects[l]["stats"].get("savings_ratio") or 0) for l in labels]
-    served_values = [(projects[l]["stats"].get("total_tokens_served") or 0) for l in labels]
-    corpus_values = [(projects[l]["stats"].get("live_corpus_tokens") or 0) for l in labels]
+    savings_values = [(projects[lbl]["stats"].get("savings_ratio") or 0) for lbl in labels]
+    served_values = [(projects[lbl]["stats"].get("total_tokens_served") or 0) for lbl in labels]
+    corpus_values = [(projects[lbl]["stats"].get("live_corpus_tokens") or 0) for lbl in labels]
 
     savings_chart = _bar_chart(labels, savings_values, "#1F5D50", "×")
     served_chart = _bar_chart(labels, served_values, "#8C3F20", " tok")
